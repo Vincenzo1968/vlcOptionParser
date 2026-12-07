@@ -2,7 +2,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.69])
-AC_INIT(vlcOptionParser, 1.0, vincenzo.locicero@libero.it)
+AC_INIT([vlcOptionParser],, [vincenzo.locicero@libero.it])
 
 #AM_ENABLE_MULTILIB(, ..)
  
