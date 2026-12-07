@@ -1,0 +1,72 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    name: Ubuntu (Linux)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake libtool
+
+      - name: Configure, Build and Test Examples
+        run: |
+          autoreconf -i
+          ./configure
+          make -j$(nproc)
+          gcc -Wall -Wextra -pedantic -O2 -Isrc examples/sample1.c src/.libs/libvlcOptionParser.a -o sample1_c
+          gcc -Wall -Wextra -pedantic -O2 -Isrc examples/sample2.c src/.libs/libvlcOptionParser.a -o sample2_c
+          g++ -Wall -Wextra -pedantic -O2 -Isrc examples/sample1.cpp src/.libs/libvlcOptionParser.a -o sample1_cpp
+          g++ -Wall -Wextra -pedantic -O2 -Isrc examples/sample2.cpp src/.libs/libvlcOptionParser.a -o sample2_cpp
+          ./sample1_c -x -a hello -b 42 -c 3.14 pos1
+          ./sample2_c --help
+          ./sample1_cpp -x -a hello -b 42 -c 3.14 pos1
+          ./sample2_cpp --help
+
+  build-windows:
+    name: Windows Native (MSYS2 / UCRT64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            autoconf
+            automake
+            libtool
+            make
+            mingw-w64-ucrt-x86_64-gcc
+
+      - name: Configure, Build and Test Examples
+        run: |
+          autoreconf -i
+          ./configure
+          make -j$(nproc)
+          gcc -Wall -Wextra -pedantic -O2 -Isrc examples/sample1.c src/.libs/libvlcOptionParser.a -o sample1_c.exe
+          gcc -Wall -Wextra -pedantic -O2 -Isrc examples/sample2.c src/.libs/libvlcOptionParser.a -o sample2_c.exe
+          g++ -Wall -Wextra -pedantic -O2 -Isrc examples/sample1.cpp src/.libs/libvlcOptionParser.a -o sample1_cpp.exe
+          g++ -Wall -Wextra -pedantic -O2 -Isrc examples/sample2.cpp src/.libs/libvlcOptionParser.a -o sample2_cpp.exe
+          ./sample1_c.exe -x -a hello -b 42 -c 3.14 pos1
+          ./sample2_c.exe --help
+          ./sample1_cpp.exe -x -a hello -b 42 -c 3.14 pos1
+          ./sample2_cpp.exe --help

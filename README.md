@@ -1,5 +1,7 @@
 # vlcOptionParser
 
+[![Build and Test](https://github.com)](https://github.com)
+
 C library for parsing command line arguments
 
 ---
