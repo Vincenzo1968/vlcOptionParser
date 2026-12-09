@@ -1,6 +1,16 @@
 # vlcOptionParser
 
-[![Build and Test](https://github.com)](https://github.com)
+[![Build and Test](https://github.com/Vincenzo1968/vlcOptionParser/actions/workflows/ci.yml/badge.svg)](https://github.com/Vincenzo1968/vlcOptionParser/actions/workflows/ci.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://gnu.org)
+[![Language: C99](https://img.shields.io/badge/Language-C99-00599C.svg?logo=c&logoColor=white)](https://wikipedia.org)
+[![Platform: Linux | Windows](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-lightgrey.svg)](#user-interface)
+[![Dependencies: None](https://img.shields.io/badge/Dependencies-zero%20(pure%20C)-brightgreen.svg)](#user-interface)
+[![Release](https://img.shields.io/github/v/release/Vincenzo1968/vlcOptionParser?color=brightgreen)](https://github.com/Vincenzo1968/vlcOptionParser/releases)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://gnu.org)
+[![Language: C99](https://img.shields.io/badge/Language-C99-00599C.svg?logo=c&logoColor=white)](https://wikipedia.org)
+[![Platform: Linux | Windows](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-lightgrey.svg)](https://github.com/Vincenzo1968/vlcOptionParser#user-interface)
+[![Dependencies: None](https://img.shields.io/badge/Dependencies-zero%20(pure%20C)-brightgreen.svg)](https://github.com/Vincenzo1968/vlcOptionParser#user-interface)
+[![Release](https://img.shields.io/github/v/release/Vincenzo1968/vlcOptionParser?color=brightgreen)](https://github.com/Vincenzo1968/vlcOptionParser/releases)
 
 C library for parsing command line arguments
 
