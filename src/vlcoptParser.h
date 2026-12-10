@@ -3,10 +3,10 @@
 
    Author: Vincenzo Lo Cicero.
    e-mail: vincenzolocicero68@gmail.com
-       
+
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
-   
+
    This file is part of vlcoptParserLib.
 
    vlcoptParserLib is free software: you can redistribute it and/or modify
@@ -27,15 +27,17 @@
 #define __MY_OPT_PARSER_H
 
 #if HAVE_CONFIG_H
-# include <config.h>
+#include <config.h>
 #endif
 
 #ifdef __cplusplus
-#  define BEGIN_C_DECLS extern "C" {
-#  define END_C_DECLS   }
+#define BEGIN_C_DECLS \
+	extern "C"        \
+	{
+#define END_C_DECLS }
 #else /* !__cplusplus */
-#  define BEGIN_C_DECLS
-#  define END_C_DECLS
+#define BEGIN_C_DECLS
+#define END_C_DECLS
 #endif /* __cplusplus */
 
 #define MAX_OPTS 256
@@ -48,9 +50,8 @@
 #define LANG_ENGLISH 1
 #define LANG_ITALIAN 2
 
-
 #include <stdio.h>
-#include <stdlib.h>  
+#include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <math.h>
@@ -59,19 +60,19 @@
 
 #ifndef __cplusplus
 #ifdef HAVE_STDBOOL_H
-# include <stdbool.h>
+#include <stdbool.h>
 #else
-# ifndef HAVE__BOOL
-#  ifdef __cplusplus
-    typedef bool _Bool;
-#  else
-#   define _Bool signed char
-#  endif
-# endif
-# define bool _Bool
-# define false 0
-# define true 1
-# define __bool_true_false_are_defined 1
+#ifndef HAVE__BOOL
+#ifdef __cplusplus
+typedef bool _Bool;
+#else
+#define _Bool signed char
+#endif
+#endif
+#define bool _Bool
+#define false 0
+#define true 1
+#define __bool_true_false_are_defined 1
 #endif
 #endif
 
@@ -131,7 +132,7 @@ typedef enum _myopt_LangEnum
 } vlcopt_LangEnum;
 
 typedef enum _myopt_TokenTypeEnum
-{	
+{
 	T_SHORT,
 	T_LONG,
 	T_POSITIONAL,
@@ -150,14 +151,14 @@ typedef struct _myopt_Token
 } vlcopt_Token;
 
 typedef enum _myopt_ArgumentTypeEnum
-{	
-	T_STRING,	
+{
+	T_STRING,
 	T_INT,
 	T_FLOAT
 } vlcopt_ArgumentTypeEnum;
 
 typedef enum _myopt_MOBEnum /* MOB = Multiple Occurrences Behavior */
-{	
+{
 	MOB_ERROR,
 	MOB_OVERRIDE,
 	MOB_APPEND
@@ -166,9 +167,9 @@ typedef enum _myopt_MOBEnum /* MOB = Multiple Occurrences Behavior */
 typedef struct _myopt_Argument
 {
 	vlcopt_ArgumentTypeEnum Type;
-	char     strValue[MAX_LEN_STR + 1];
-	int64_t  intValue;
-	double   floatValue;
+	char strValue[MAX_LEN_STR + 1];
+	int64_t intValue;
+	double floatValue;
 } vlcopt_Argument;
 
 typedef struct _myopt_ArgsList
@@ -186,7 +187,7 @@ typedef struct _myopt_Option
 	bool bRequired;
 	vlcopt_MOBEnum eMob;
 	int32_t nArgsMin;
-	int32_t nArgsMax; /* OR_MORE */	
+	int32_t nArgsMax; /* OR_MORE */
 	char strTypes[MAX_LEN_STR + 1];
 	vlcopt_Argument *arrayArgs;
 	int32_t countArgs;
@@ -198,7 +199,7 @@ typedef struct _myopt_Option
 typedef struct _myopt_Group
 {
 	char strDescription[MAX_LEN_STR + 1];
-	bool bRequired;	
+	bool bRequired;
 	bool bMutuallyExclusive;
 } vlcopt_Group;
 
@@ -216,7 +217,7 @@ typedef struct _myopt_Parser_t
 	int32_t countInternalErrors;
 	/* Reserved: */
 	char *strInput;
-	char strExeName[MAX_LEN_STR + 1];	
+	char strExeName[MAX_LEN_STR + 1];
 	char strPosArgsName[MAX_LEN_STR + 1];
 	int32_t nPosArgsMin;
 	int32_t nPosArgsMax; /* OR_MORE */
@@ -237,15 +238,15 @@ void vlcopt_FreeParser(vlcopt_Parser_t parser);
 int32_t vlcopt_AddGroup(vlcopt_Parser_t parser, const char *strDescription, bool bMutuallyExclusive, bool bRequired);
 
 bool vlcopt_AddOption(vlcopt_Parser_t parser,
-                     int32_t idGroup,
-                     char shortName,
-                     const char *longName,
-                     const char *strDescription,
-                     bool bRequired,
-                     vlcopt_MOBEnum eMob,
-                     int32_t nArgsMin,
-                     int32_t nArgsMax,                     
-                     const char *strTypes);
+					  int32_t idGroup,
+					  char shortName,
+					  const char *longName,
+					  const char *strDescription,
+					  bool bRequired,
+					  vlcopt_MOBEnum eMob,
+					  int32_t nArgsMin,
+					  int32_t nArgsMax,
+					  const char *strTypes);
 
 int vlcopt_LookupShort(vlcopt_Parser_t parser, char shortName);
 int vlcopt_LookupLong(vlcopt_Parser_t parser, const char *longName);
@@ -256,7 +257,7 @@ void vlcopt_SetLang(vlcopt_Parser_t parser, int l);
 
 /* ------- Functions defined in vlcoptParser.c ---------------- */
 
-int vlcopt_ParseArray(vlcopt_Parser_t parser, int argc, char* argv[]);
+int vlcopt_ParseArray(vlcopt_Parser_t parser, int argc, char *argv[]);
 int vlcopt_Parse(vlcopt_Parser_t parser, const char *strInput);
 
 END_C_DECLS

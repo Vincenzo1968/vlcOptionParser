@@ -3,10 +3,10 @@
 
    Author: Vincenzo Lo Cicero.
    e-mail: vincenzolocicero68@gmail.com
-       
+
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
-   
+
    This file is part of vlcoptParserLib.
 
    vlcoptParserLib is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@
 */
 
 #if HAVE_CONFIG_H
-# include <config.h>
+#include <config.h>
 #endif
 
 #include "vlcoptLexer.h"
@@ -32,14 +32,14 @@
 void vlcopt_InitToken(vlcopt_Token *tok)
 {
 	tok->str[0] = '\0';
-	tok->nNextPos = 0;	
+	tok->nNextPos = 0;
 	tok->bEndOfOptions = false;
 	tok->bShortOptionState = false;
 }
 
 int vlcopt_IsSeparator(int c)
 {
-	return ( c == ' ' || c == '\t' || c == '\n' );
+	return (c == ' ' || c == '\t' || c == '\n');
 }
 
 vlcopt_TokenTypeEnum vlcopt_GetNextToken(vlcopt_Parser_t parser, vlcopt_Token *token)
@@ -49,84 +49,84 @@ vlcopt_TokenTypeEnum vlcopt_GetNextToken(vlcopt_Parser_t parser, vlcopt_Token *t
 	char strError[ARRAY_LANG_LEN_ROW + 1];
 	char c;
 
-	while ( 1 )
+	while (1)
 	{
-		if ( parser->strInput[token->nNextPos] == '"' )
+		if (parser->strInput[token->nNextPos] == '"')
 			token->bShortOptionState = false;
-			
-		if ( vlcopt_IsSeparator(parser->strInput[token->nNextPos]) )
+
+		if (vlcopt_IsSeparator(parser->strInput[token->nNextPos]))
 		{
 			token->bShortOptionState = false;
-			
-			while ( vlcopt_IsSeparator(parser->strInput[token->nNextPos++]) )
+
+			while (vlcopt_IsSeparator(parser->strInput[token->nNextPos++]))
 				;
-			--token->nNextPos;					
+			--token->nNextPos;
 		}
-		
-		if ( parser->strInput[token->nNextPos] == '-' && !token->bEndOfOptions )
+
+		if (parser->strInput[token->nNextPos] == '-' && !token->bEndOfOptions)
 		{
 			i = 0;
 			token->str[i++] = '-';
-			if ( i > MAX_LEN_STR )
+			if (i > MAX_LEN_STR)
 			{
-				token->str[i-1] = '\0';
-				sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+				token->str[i - 1] = '\0';
+				sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 				token->Type = T_ERROR;
 				strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 				token->nNextPos++;
-				return token->Type;				
+				return token->Type;
 			}
 			token->nNextPos++;
-			
-			if ( vlcopt_IsSeparator(parser->strInput[token->nNextPos]) || parser->strInput[token->nNextPos] == '\0' )
+
+			if (vlcopt_IsSeparator(parser->strInput[token->nNextPos]) || parser->strInput[token->nNextPos] == '\0')
 			{
-				token->Type = T_ERROR;				
+				token->Type = T_ERROR;
 				strncat(parser->strErrors, parser->aLang[LANG_046], STR_ERRORS_SIZE + 1);
 				token->nNextPos++;
 				return token->Type;
 			}
-			
-			if ( isdigit(parser->strInput[token->nNextPos]) )
+
+			if (isdigit(parser->strInput[token->nNextPos]))
 			{
 				x = vlcopt_LookupShort(parser, parser->strInput[token->nNextPos]);
-				if ( x < 0 )
+				if (x < 0)
 				{
 					c = parser->strInput[token->nNextPos++];
-					while ( !isspace(c) && c != '\0'  )
+					while (!isspace(c) && c != '\0')
 					{
 						token->str[i++] = c;
-						if ( i > MAX_LEN_STR )
+						if (i > MAX_LEN_STR)
 						{
-							token->str[i-1] = '\0';
-							sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+							token->str[i - 1] = '\0';
+							sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 							token->Type = T_ERROR;
 							strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 							token->nNextPos++;
-							return token->Type;											
-						}						
+							return token->Type;
+						}
 						c = parser->strInput[token->nNextPos++];
 					}
 					token->str[i] = '\0';
 					token->Type = T_POSITIONAL;
 					token->bShortOptionState = false;
 					return token->Type;
-				}				
-			}			
-			
-			if ( parser->strInput[token->nNextPos] == '-' )
+				}
+			}
+
+			if (parser->strInput[token->nNextPos] == '-')
 			{
-				if ( vlcopt_IsSeparator(parser->strInput[token->nNextPos + 1]) || parser->strInput[token->nNextPos + 1] == '\0' )
+				if (vlcopt_IsSeparator(parser->strInput[token->nNextPos + 1]) || parser->strInput[token->nNextPos + 1] == '\0')
 				{
 					token->str[i++] = '-';
-					if ( i > MAX_LEN_STR )
+					if (i > MAX_LEN_STR)
 					{
-						token->str[i-1] = '\0';
-						sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+						token->str[i - 1] = '\0';
+						sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 						token->Type = T_ERROR;
 						strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 						token->nNextPos++;
-						return token->Type;											
-					}					
+						return token->Type;
+					}
 					token->str[i] = '\0';
 					token->Type = T_END_OPTIONS;
 					token->bEndOfOptions = true;
@@ -134,16 +134,16 @@ vlcopt_TokenTypeEnum vlcopt_GetNextToken(vlcopt_Parser_t parser, vlcopt_Token *t
 					token->nNextPos++;
 					return token->Type;
 				}
-									
+
 				token->Type = T_LONG;
-				
-				while ( !vlcopt_IsSeparator(parser->strInput[token->nNextPos]) && parser->strInput[token->nNextPos + 1] != '\0' )
+
+				while (!vlcopt_IsSeparator(parser->strInput[token->nNextPos]) && parser->strInput[token->nNextPos + 1] != '\0')
 				{
-					if ( parser->strInput[token->nNextPos] == '=' )
+					if (parser->strInput[token->nNextPos] == '=')
 					{
-						if ( vlcopt_IsSeparator(parser->strInput[token->nNextPos + 1]) )
+						if (vlcopt_IsSeparator(parser->strInput[token->nNextPos + 1]))
 						{
-							token->Type = T_ERROR;							
+							token->Type = T_ERROR;
 							token->str[i] = '\0';
 							sprintf(strError, parser->aLang[LANG_047], token->str);
 							strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
@@ -154,44 +154,44 @@ vlcopt_TokenTypeEnum vlcopt_GetNextToken(vlcopt_Parser_t parser, vlcopt_Token *t
 						break;
 					}
 					token->str[i++] = parser->strInput[token->nNextPos++];
-				}				
+				}
 			}
 			else
 			{
 				token->Type = T_SHORT;
-				token->bShortOptionState = true;									
+				token->bShortOptionState = true;
 				token->str[i++] = parser->strInput[token->nNextPos++];
 
 				x = vlcopt_LookupShort(parser, token->str[1]);
-				if ( x < 0 )
+				if (x < 0)
 				{
-					token->str[i] = '\0';										
+					token->str[i] = '\0';
 					token->Type = T_ERROR;
 					sprintf(strError, parser->aLang[LANG_048], token->str);
 					strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					return token->Type;
-				}				
-				if ( parser->arrayOptArgs[x].nArgsMin > 0 )
+				}
+				if (parser->arrayOptArgs[x].nArgsMin > 0)
 					token->bShortOptionState = false;
-			}		
-			
+			}
+
 			token->str[i] = '\0';
-			
-			if ( token->Type == T_LONG )
+
+			if (token->Type == T_LONG)
 			{
 				x = vlcopt_LookupLong(parser, (token->str + 2));
-				if ( x < 0 )
+				if (x < 0)
 				{
-					token->Type = T_ERROR;					
+					token->Type = T_ERROR;
 					sprintf(strError, parser->aLang[LANG_048], token->str);
 					strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					return token->Type;
 				}
 			}
-			
+
 			return token->Type;
 		}
-		else if ( parser->strInput[token->nNextPos] == '\0' )
+		else if (parser->strInput[token->nNextPos] == '\0')
 		{
 			token->Type = T_EOL;
 			token->str[0] = '$';
@@ -199,86 +199,86 @@ vlcopt_TokenTypeEnum vlcopt_GetNextToken(vlcopt_Parser_t parser, vlcopt_Token *t
 			token->nNextPos = 0;
 			return T_EOL;
 		}
-		else if ( parser->strInput[token->nNextPos] == '"' )
+		else if (parser->strInput[token->nNextPos] == '"')
 		{
 			token->Type = T_POSITIONAL;
 			token->nNextPos++;
-			while ( parser->strInput[token->nNextPos] != '"' )
+			while (parser->strInput[token->nNextPos] != '"')
 			{
 				token->str[i++] = parser->strInput[token->nNextPos++];
-				if ( i > MAX_LEN_STR )
+				if (i > MAX_LEN_STR)
 				{
-					token->str[i-1] = '\0';
-					sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+					token->str[i - 1] = '\0';
+					sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 					token->Type = T_ERROR;
 					strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					token->nNextPos++;
-					return token->Type;											
-				}				
-			}					
+					return token->Type;
+				}
+			}
 			token->str[i] = '\0';
 			token->nNextPos++;
-			return token->Type;						
+			return token->Type;
 		}
 		else
 		{
-			if ( !token->bShortOptionState )
+			if (!token->bShortOptionState)
 			{
 				token->Type = T_POSITIONAL;
-				while ( !vlcopt_IsSeparator(parser->strInput[token->nNextPos]) && parser->strInput[token->nNextPos + 1] != '\0' )
+				while (!vlcopt_IsSeparator(parser->strInput[token->nNextPos]) && parser->strInput[token->nNextPos + 1] != '\0')
 				{
 					token->str[i++] = parser->strInput[token->nNextPos++];
-					if ( i > MAX_LEN_STR )
+					if (i > MAX_LEN_STR)
 					{
-						token->str[i-1] = '\0';
-						sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+						token->str[i - 1] = '\0';
+						sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 						token->Type = T_ERROR;
 						strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 						token->nNextPos++;
-						return token->Type;											
-					}					
-				}				
+						return token->Type;
+					}
+				}
 			}
 			else
 			{
 				token->Type = T_SHORT;
 				x = vlcopt_LookupShort(parser, parser->strInput[token->nNextPos]);
-				if ( x < 0 )
-				{						
-					token->Type = T_ERROR;					
+				if (x < 0)
+				{
+					token->Type = T_ERROR;
 					sprintf(strError, parser->aLang[LANG_049], parser->strInput[token->nNextPos]);
 					strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					token->nNextPos++;
 					return token->Type;
 				}
-				if ( parser->arrayOptArgs[x].nArgsMin > 0 )
+				if (parser->arrayOptArgs[x].nArgsMin > 0)
 					token->bShortOptionState = false;
-				
+
 				token->str[i++] = '-';
-				if ( i > MAX_LEN_STR )
+				if (i > MAX_LEN_STR)
 				{
-					token->str[i-1] = '\0';
-					sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+					token->str[i - 1] = '\0';
+					sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 					token->Type = T_ERROR;
 					strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					token->nNextPos++;
-					return token->Type;											
-				}				
+					return token->Type;
+				}
 				token->str[i++] = parser->strInput[token->nNextPos++];
-				if ( i > MAX_LEN_STR )
+				if (i > MAX_LEN_STR)
 				{
-					token->str[i-1] = '\0';
-					sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);				
+					token->str[i - 1] = '\0';
+					sprintf(strError, parser->aLang[LANG_045], token->str, MAX_LEN_STR);
 					token->Type = T_ERROR;
 					strncat(parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					token->nNextPos++;
-					return token->Type;											
-				}				
+					return token->Type;
+				}
 			}
-			
+
 			token->str[i] = '\0';
-			return token->Type;			
-		}			
+			return token->Type;
+		}
 	}
 
 	return T_EOL;

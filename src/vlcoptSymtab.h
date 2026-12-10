@@ -3,10 +3,10 @@
 
    Author: Vincenzo Lo Cicero.
    e-mail: vincenzolocicero68@gmail.com
-      
+
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
-   
+
    This file is part of vlcoptParserLib.
 
    vlcoptParserLib is free software: you can redistribute it and/or modify
@@ -30,15 +30,14 @@
 
 int vlcopt_LookupLongPrefix(vlcopt_Parser_t parser, const char *longName);
 
-
 uint32_t vlcopt_MakeArgumentOptionHelp(vlcopt_Parser_t parser, uint32_t index, const char *strOptionName, char *strHelp);
 void vlcopt_MakeUsageString(vlcopt_Parser_t parser);
 
 void vlcopt_NormalizeStringTypes(char *strTypes);
 bool vlcopt_CheckTypesString(vlcopt_Parser_t parser, const char *strOptionName, const char *strTypes);
 
-vlcopt_ArgsList* vlcopt_ArgsListNewNode(vlcopt_ArgsList *Elem);
-vlcopt_ArgsList* vlcopt_ArgsListAppend(vlcopt_ArgsList *Elem, vlcopt_ArgsList *first);
+vlcopt_ArgsList *vlcopt_ArgsListNewNode(vlcopt_ArgsList *Elem);
+vlcopt_ArgsList *vlcopt_ArgsListAppend(vlcopt_ArgsList *Elem, vlcopt_ArgsList *first);
 void vlcopt_ArgsListFree(vlcopt_ArgsList *first);
 
 #endif /* __MY_OPT_SYMTAB_H */

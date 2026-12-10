@@ -3,10 +3,10 @@
 
    Author: Vincenzo Lo Cicero.
    e-mail: vincenzo.locicero@libero.it
-       
+
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
-   
+
    This file use vlcoptParserLib.
 
    vlcoptParserLib is free software: you can redistribute it and/or modify
@@ -43,7 +43,7 @@ gcc -Wall -W -O2 -std=c99 -L. sample1.c -lmyoptParser -o sample1
 
 */
 
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
 	vlcopt_Parser_t parser;
 	int x, y;
@@ -52,131 +52,128 @@ int main(int argc, char* argv[])
 	int32_t idGroup;
 	int32_t idOption;
 	bool bParse;
-		
+
 	parser = vlcopt_InitParser();
-	if ( !parser )
+	if (!parser)
 		return -1;
-		
+
 	/* vlcopt_SetLang(parser, LANG_ENGLISH); */
 	/* vlcopt_SetLang(parser, LANG_ITALIAN); */
 
 	idGroup = vlcopt_AddGroup(parser, "Gruppo 0", false, false);
-	
+
 	strcpy(strDescr, "Print this message and exit");
-	vlcopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");	
+	vlcopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");
 
 	strcpy(strDescr, "Description option -x");
 	vlcopt_AddOption(parser, idGroup, 'x', "xlong-prova", strDescr, true, MOB_OVERRIDE, 0, 0, "");
-	
-	strcpy(strDescr, "Description option -y");	
-	vlcopt_AddOption(parser, idGroup, 'y', "ylong", strDescr, false, MOB_OVERRIDE, 0, 0, "");
-	
-	strcpy(strDescr, "Description option -z");	
-	vlcopt_AddOption(parser, idGroup, 'z', "zlong", strDescr, false, MOB_ERROR, 0, 0, "");
 
+	strcpy(strDescr, "Description option -y");
+	vlcopt_AddOption(parser, idGroup, 'y', "ylong", strDescr, false, MOB_OVERRIDE, 0, 0, "");
+
+	strcpy(strDescr, "Description option -z");
+	vlcopt_AddOption(parser, idGroup, 'z', "zlong", strDescr, false, MOB_ERROR, 0, 0, "");
 
 	idGroup = vlcopt_AddGroup(parser, "Gruppo 1", false, true);
 
 	strcpy(strDescr, "Description option -a");
 	vlcopt_AddOption(parser, idGroup, 'a', "along", strDescr, false, MOB_OVERRIDE, 1, 1, "string");
-	
-	strcpy(strDescr, "Description option -b");	
+
+	strcpy(strDescr, "Description option -b");
 	vlcopt_AddOption(parser, idGroup, 'b', "blong", strDescr, false, MOB_APPEND, 1, 1, "int");
-	
-	strcpy(strDescr, "Description option -c");	
+
+	strcpy(strDescr, "Description option -c");
 	vlcopt_AddOption(parser, idGroup, 'c', "clong", strDescr, false, MOB_APPEND, 1, 1, "float");
-	
-	
+
 	idGroup = vlcopt_AddGroup(parser, "Gruppo 2", true, true);
-	
-	strcpy(strDescr, "Description option -d");	
+
+	strcpy(strDescr, "Description option -d");
 	vlcopt_AddOption(parser, idGroup, 'd', "dlong", strDescr, false, MOB_OVERRIDE, 1, 1, "string");
-	
-	strcpy(strDescr, "Description option -e");	
+
+	strcpy(strDescr, "Description option -e");
 	vlcopt_AddOption(parser, idGroup, 'e', "elong", strDescr, false, MOB_ERROR, 0, OR_MORE, "string");
-	
-	strcpy(strDescr, "Description option -f");	
+
+	strcpy(strDescr, "Description option -f");
 	vlcopt_AddOption(parser, idGroup, 'f', "flong", strDescr, false, MOB_ERROR, 1, OR_MORE, "string");
-	
-	strcpy(strDescr, "Description option -g");	
+
+	strcpy(strDescr, "Description option -g");
 	vlcopt_AddOption(parser, idGroup, 'g', "glong", strDescr, false, MOB_ERROR, 3, OR_MORE, "string, int, float");
-	
+
 	vlcopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, OR_MORE, "string, int, float, string, string");
-		
+
 	bParse = vlcopt_ParseArray(parser, argc, argv);
-	
-	if ( parser->countInternalErrors > 0 )
+
+	if (parser->countInternalErrors > 0)
 	{
 		printf("Internal errors:\n");
 		printf("%s\n", parser->strInternalErrors);
 		return -1;
-	}		
-	
+	}
+
 	/* idOption = vlcopt_LookupShort(parser, 'h'); */
 	idOption = vlcopt_LookupLong(parser, "help");
-	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
+	if (idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0)
 	{
 		printf("%s\n", parser->strUsage);
 		vlcopt_FreeParser(parser);
 		return 0;
-	}	
-	
-	if ( !bParse )
+	}
+
+	if (!bParse)
 	{
 		printf("%s\n", parser->strUsage);
 		printf("%s\n", parser->strErrors);
 		vlcopt_FreeParser(parser);
-		return -1;		
+		return -1;
 	}
-		
-	for ( x = 0; x < parser->countOptArgs; x++ )
+
+	for (x = 0; x < parser->countOptArgs; x++)
 	{
-		if ( parser->arrayOptArgs[x].countOccurrences > 0 )
+		if (parser->arrayOptArgs[x].countOccurrences > 0)
 		{
 			vlcopt_MakeOptionName(parser->arrayOptArgs[x].shortName, parser->arrayOptArgs[x].longName, strOptionName);
 			printf("Option '%s' %d occurrences\n", strOptionName, parser->arrayOptArgs[x].countOccurrences);
-			if ( parser->arrayOptArgs[x].countArgs > 0 )
+			if (parser->arrayOptArgs[x].countArgs > 0)
 				printf("   %d arguments for option '%s':\n", parser->arrayOptArgs[x].countArgs, strOptionName);
-			for ( y = 0; y < parser->arrayOptArgs[x].countArgs; y++ )
+			for (y = 0; y < parser->arrayOptArgs[x].countArgs; y++)
 			{
-				switch ( parser->arrayOptArgs[x].arrayArgs[y].Type )
+				switch (parser->arrayOptArgs[x].arrayArgs[y].Type)
 				{
-					case T_STRING:			
-						printf("   string : %s", parser->arrayOptArgs[x].arrayArgs[y].strValue);
-						break;
-					case T_INT:
-						printf("   int    : %lli", (long long int)parser->arrayOptArgs[x].arrayArgs[y].intValue);
-						break;
-					case T_FLOAT:
-						printf("   float  : %g", parser->arrayOptArgs[x].arrayArgs[y].floatValue);
-						break;
+				case T_STRING:
+					printf("   string : %s", parser->arrayOptArgs[x].arrayArgs[y].strValue);
+					break;
+				case T_INT:
+					printf("   int    : %lli", (long long int)parser->arrayOptArgs[x].arrayArgs[y].intValue);
+					break;
+				case T_FLOAT:
+					printf("   float  : %g", parser->arrayOptArgs[x].arrayArgs[y].floatValue);
+					break;
 				}
 				printf("\n");
-			}			
-		}			
+			}
+		}
 	}
-		
-	if ( parser->countPosArgs )
+
+	if (parser->countPosArgs)
 		printf("\nList of positional argument:\n");
-	for ( x = 0; x < parser->countPosArgs; x++ )
+	for (x = 0; x < parser->countPosArgs; x++)
 	{
-		switch (parser->arrayPosArgs[x].Type )
+		switch (parser->arrayPosArgs[x].Type)
 		{
-			case T_STRING:			
-				printf("string : %s", parser->arrayPosArgs[x].strValue);
-				break;
-			case T_INT:
-				printf("int    : %lli", (long long int)parser->arrayPosArgs[x].intValue);
-				break;
-			case T_FLOAT:
-				printf("float  : %g", parser->arrayPosArgs[x].floatValue);
-				break;
+		case T_STRING:
+			printf("string : %s", parser->arrayPosArgs[x].strValue);
+			break;
+		case T_INT:
+			printf("int    : %lli", (long long int)parser->arrayPosArgs[x].intValue);
+			break;
+		case T_FLOAT:
+			printf("float  : %g", parser->arrayPosArgs[x].floatValue);
+			break;
 		}
 		printf("\n");
 	}
-		
+
 	vlcopt_FreeParser(parser);
-	
+
 	return 0;
 }
-

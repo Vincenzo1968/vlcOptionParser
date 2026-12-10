@@ -3,10 +3,10 @@
 
    Author: Vincenzo Lo Cicero.
    e-mail: vincenzo.locicero@libero.it
-       
+
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
-   
+
    This file use vlcoptParserLib.
 
    vlcoptParserLib is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ gcc -Wall -W -O2 -std=c99 -L. sample2.c -lmyoptParser -o sample2
 
 #include "vlcoptParser.h"
 
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
 	vlcopt_Parser_t parser;
 	int x;
@@ -49,77 +49,77 @@ int main(int argc, char* argv[])
 	int32_t idOption;
 	double num;
 	bool bParse;
-		
+
 	parser = vlcopt_InitParser();
-	if ( !parser )
+	if (!parser)
 		return -1;
-		
+
 	/* vlcopt_SetLang(parser, LANG_ENGLISH); */
-	/* vlcopt_SetLang(parser, LANG_ITALIAN); */		
+	/* vlcopt_SetLang(parser, LANG_ITALIAN); */
 
 	idGroup = vlcopt_AddGroup(parser, "Gruppo 0", true, true);
-	
+
 	strcpy(strDescr, "Print this message and exit");
-	vlcopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");	
+	vlcopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");
 
 	strcpy(strDescr, "Accumulator: print sum of positionals arguments");
 	vlcopt_AddOption(parser, idGroup, 'a', "accumulate", strDescr, true, MOB_OVERRIDE, 0, 0, "");
-	
-	strcpy(strDescr, "Max: print the maximum of the positional arguments");	
+
+	strcpy(strDescr, "Max: print the maximum of the positional arguments");
 	vlcopt_AddOption(parser, idGroup, 'm', "max", strDescr, false, MOB_OVERRIDE, 0, 0, "");
-		
+
 	vlcopt_SetPositionalArgsParams(parser, "NUMS", 1, OR_MORE, "float");
-		
+
 	bParse = vlcopt_ParseArray(parser, argc, argv);
-	
-	if ( parser->countInternalErrors > 0 )
+
+	if (parser->countInternalErrors > 0)
 	{
 		printf("Internal errors:\n");
 		printf("%s\n", parser->strInternalErrors);
 		return -1;
-	}		
-	
+	}
+
 	idOption = vlcopt_LookupShort(parser, 'h');
 	/* idOption = vlcopt_LookupLong(parser, "help"); */
-	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
+	if (idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0)
 	{
 		printf("%s\n", parser->strUsage);
 		vlcopt_FreeParser(parser);
 		return 0;
-	}	
-	
-	if ( !bParse )
+	}
+
+	if (!bParse)
 	{
 		printf("%s\n", parser->strUsage);
 		printf("%s\n", parser->strErrors);
 		vlcopt_FreeParser(parser);
-		return -1;		
+		return -1;
 	}
-	
+
 	idOption = vlcopt_LookupShort(parser, 'a');
 	/* idOption = vlcopt_LookupLong(parser, "accumulate"); */
-	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
+	if (idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0)
 	{
 		num = 0;
-		for ( x = 0; x < parser->countPosArgs; x++ )
+		for (x = 0; x < parser->countPosArgs; x++)
 			num += parser->arrayPosArgs[x].floatValue;
 		printf("\nThe sum is: %f\n", num);
 	}
-	
+
 	idOption = vlcopt_LookupShort(parser, 'm');
 	/* idOption = vlcopt_LookupLong(parser, "max"); */
-	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
+	if (idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0)
 	{
 		num = 0;
-		if ( parser->countPosArgs > 0 )
-			num = parser->arrayPosArgs[0].floatValue;			
-		for ( x = 0; x < parser->countPosArgs; x++ )
-			if ( parser->arrayPosArgs[x].floatValue > num )
+		if (parser->countPosArgs > 0)
+			num = parser->arrayPosArgs[0].floatValue;
+		for (x = 0; x < parser->countPosArgs; x++)
+			if (parser->arrayPosArgs[x].floatValue > num)
 				num = parser->arrayPosArgs[x].floatValue;
-		printf("\nThe maximum is: %g\n", num);		
+		printf("\nThe maximum is: %g\n", num);
 	}
-		
+
 	vlcopt_FreeParser(parser);
-	
+
 	return 0;
 }
